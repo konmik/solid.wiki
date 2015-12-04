@@ -24,7 +24,7 @@
 
 ``` java
 assertIterableEquals(emptyList(),
-    Stream.of());
+    of());
 ```
 
 ##### A stream of one value
@@ -33,7 +33,7 @@ assertIterableEquals(emptyList(),
 
 ``` java
 assertIterableEquals(singletonList(1),
-    Stream.of(1));
+    of(1));
 ```
 
 ##### A stream of given values
@@ -42,7 +42,7 @@ assertIterableEquals(singletonList(1),
 
 ``` java
 assertIterableEquals(asList(1, 2, 3),
-    Stream.of(1, 2, 3));
+    of(1, 2, 3));
 ```
 ##### A stream of array values
 
@@ -50,7 +50,7 @@ assertIterableEquals(asList(1, 2, 3),
 
 ``` java
 assertIterableEquals(asList(1, 2, 3),
-    Stream.stream(new Integer[]{1, 2, 3}));
+    stream(new Integer[]{1, 2, 3}));
 ```
 
 ##### A stream of iterable values
@@ -59,7 +59,7 @@ assertIterableEquals(asList(1, 2, 3),
 
 ``` java
 assertIterableEquals(asList(1, 2, 3),
-    Stream.stream(asList(1, 2, 3)));
+    stream(asList(1, 2, 3)));
 ```
 
 ### Basic operations
@@ -70,7 +70,7 @@ assertIterableEquals(asList(1, 2, 3),
 
 ``` java
 assertEquals((Integer) 1,
-    Stream.of(1, 2, 3)
+    of(1, 2, 3)
         .first()
         .get());
 ```
@@ -81,7 +81,7 @@ assertEquals((Integer) 1,
 
 ``` java
 assertEquals((Integer) 3,
-    Stream.of(1, 2, 3)
+    of(1, 2, 3)
         .last()
         .get());
 ```
@@ -92,7 +92,7 @@ assertEquals((Integer) 3,
 
 ``` java
 assertIterableEquals(asList(1, 2),
-    Stream.of(1, 2, 3)
+    of(1, 2, 3)
         .filter(it -> it < 3));
 ```
 
@@ -102,7 +102,7 @@ assertIterableEquals(asList(1, 2),
 
 ``` java
 assertIterableEquals(asList("1", "2", "3"),
-    Stream.of(1, 2, 3)
+    of(1, 2, 3)
         .map(it -> it.toString()));
 ```
 
@@ -114,7 +114,7 @@ assertIterableEquals(asList("1", "2", "3"),
 
 ``` java
 assertIterableEquals(asList(1, 2, 3),
-    Stream.of(1, 2)
+    of(1, 2)
         .merge(3));
 ```
 ##### Add a stream to the end
@@ -123,8 +123,8 @@ assertIterableEquals(asList(1, 2, 3),
 
 ``` java
 assertIterableEquals(asList(1, 2, 3),
-    Stream.of(1)
-        .merge(Stream.of(2, 3)));
+    of(1)
+        .merge(of(2, 3)));
 ```
 
 ##### Remove an item
@@ -133,7 +133,7 @@ assertIterableEquals(asList(1, 2, 3),
 
 ``` java
 assertIterableEquals(asList(1, 2, 3),
-    Stream.of(1, 2, 3, 4)
+    of(1, 2, 3, 4)
         .separate(4));
 ```
 
@@ -143,8 +143,8 @@ assertIterableEquals(asList(1, 2, 3),
 
 ``` java
 assertIterableEquals(asList(1, 2, 3),
-    Stream.of(1, 2, 3, 4, 5)
-        .separate(Stream.of(4, 5)));
+    of(1, 2, 3, 4, 5)
+        .separate(of(4, 5)));
 ```
 
 ##### takes only the first x items
@@ -153,7 +153,7 @@ assertIterableEquals(asList(1, 2, 3),
 
 ``` java
 assertIterableEquals(asList(1, 2, 3),
-    Stream.of(1, 2, 3, 4)
+    of(1, 2, 3, 4)
         .take(3));
 ```
 
@@ -163,7 +163,7 @@ assertIterableEquals(asList(1, 2, 3),
 
 ``` java
 assertIterableEquals(asList(1, 2, 3),
-    Stream.of(-1, 0, 1, 2, 3)
+    of(-1, 0, 1, 2, 3)
         .skip(2));
 ```
 
@@ -173,7 +173,7 @@ assertIterableEquals(asList(1, 2, 3),
 
 ``` java
 assertIterableEquals(asList(1, 2, 3),
-    Stream.of(1, 1, 2, 3, 3)
+    of(1, 1, 2, 3, 3)
         .distinct());
 ```
 
@@ -183,7 +183,7 @@ assertIterableEquals(asList(1, 2, 3),
 
 ``` java
 assertIterableEquals(asList(1, 2, 3),
-    Stream.of(3, 2, 1)
+    of(3, 2, 1)
         .reverse());
 ```
 
@@ -193,7 +193,7 @@ assertIterableEquals(asList(1, 2, 3),
 
 ``` java
 assertIterableEquals(asList(1, 2, 3),
-    Stream.of(2, 1, 3)
+    of(2, 1, 3)
         .sort(Integer::compareTo));
 ```
 
@@ -205,7 +205,7 @@ assertIterableEquals(asList(1, 2, 3),
 
 ``` java
 assertEquals((Integer) 6,
-    Stream.of(1, 2, 3)
+    of(1, 2, 3)
         .reduce((x, y) -> x + y)
         .get());
 ```
@@ -216,7 +216,7 @@ assertEquals((Integer) 6,
 
 ``` java
 assertEquals((Integer) 16,
-    Stream.of(1, 2, 3)
+    of(1, 2, 3)
         .reduce(10, (x, y) -> x + y));
 ```
 
@@ -226,8 +226,8 @@ assertEquals((Integer) 16,
 
 ``` java
 assertIterableEquals(asList(100, 1, 200, 2, 300, 3),
-    Stream.of(1, 2, 3)
-        .flatMap(it -> Stream.of(it * 100, it)));
+    of(1, 2, 3)
+        .flatMap(it -> of(it * 100, it)));
 ```
 
 ##### Group items using a group selector
@@ -235,8 +235,8 @@ assertIterableEquals(asList(100, 1, 200, 2, 300, 3),
 `Stream.groupBy(group selector)`
 
 ``` java
-assertGroupedEquals(asList(new Grouped<>(0, Stream.of(1, 3)), new Grouped<>(10, Stream.of(12, 13))),
-    Stream.of(1, 12, 3, 13)
+assertGroupedEquals(asList(new Grouped<>(0, of(1, 3)), new Grouped<>(10, of(12, 13))),
+    of(1, 12, 3, 13)
         .groupBy(value -> value - value % 10));
 ```
 
@@ -245,8 +245,8 @@ assertGroupedEquals(asList(new Grouped<>(0, Stream.of(1, 3)), new Grouped<>(10, 
 `Stream.groupBy(group selector, value selector)`
 
 ``` java
-assertGroupedEquals(asList(new Grouped<>(0, Stream.of(1, 3)), new Grouped<>(10, Stream.of(2, 3))),
-    Stream.of(1, 12, 3, 13)
+assertGroupedEquals(asList(new Grouped<>(0, of(1, 3)), new Grouped<>(10, of(2, 3))),
+    of(1, 12, 3, 13)
         .groupBy(value -> value - value % 10, value -> value % 10));
 ```
 
@@ -258,12 +258,11 @@ assertGroupedEquals(asList(new Grouped<>(0, Stream.of(1, 3)), new Grouped<>(10, 
 
 ``` java
 assertIterableEquals(asList(new Indexed<>(0, "1"), new Indexed<>(1, "2"), new Indexed<>(2, "3")),
-    Stream.of("1", "2", "3")
+    of("1", "2", "3")
         .index());
 ```
 
 ### Side effects
-
 
 ##### Feed items into a consuming function
 
@@ -272,7 +271,7 @@ assertIterableEquals(asList(new Indexed<>(0, "1"), new Indexed<>(1, "2"), new In
 ``` java
 ArrayList<Integer> out = new ArrayList<>();
 
-Stream.of(1, 2, 3)
+of(1, 2, 3)
     .forEach(it -> out.add(it));
 
 assertIterableEquals(asList(1, 2, 3), out);
@@ -285,7 +284,7 @@ assertIterableEquals(asList(1, 2, 3), out);
 ``` java
 ArrayList<Integer> out2 = new ArrayList<>();
 
-Stream.of(1, 2, 3, 4, 5)
+of(1, 2, 3, 4, 5)
     .onNext(it -> out2.add(it))
     .take(3)
     .last();
@@ -301,7 +300,7 @@ assertIterableEquals(asList(1, 2, 3), out2);
 
 ``` java
 assertEquals(asList(1, 2, 3),
-    Stream.of(1, 2, 3).collect(it -> {
+    of(1, 2, 3).collect(it -> {
         ArrayList<Integer> list = new ArrayList<>();
         for (int i : it)
             list.add(i);
@@ -311,50 +310,49 @@ assertEquals(asList(1, 2, 3),
 
 ##### Collect stream into List
 
-`toList()`
+`ToList.toList()`
 
 ``` java
 assertEquals(asList(1, 2, 3),
-    Stream.of(1, 2, 3)
+    of(1, 2, 3)
         .collect(toList()));
 ```
 
 ##### Collect into ArrayList
 
-`toArrayList()`
+`ToArrayList.toArrayList()`
 
 ``` java
 assertEquals(asList(1, 2, 3),
-    Stream.of(1, 2, 3)
+    of(1, 2, 3)
         .collect(toArrayList()));
 ```
 
 ##### Join strings
 
-`toJoinedString()`
+`ToJoinedString.toJoinedString()`
 
 ``` java
 assertEquals("123",
-    Stream.of("1", "2", "3")
+    of("1", "2", "3")
         .collect(toJoinedString()));
 ```
 
 ##### Join strings with a given delimiter
 
-`toJoinedString(delimiter)`
+`ToJoinedString.toJoinedString(delimiter)`
 
 ``` java
 assertEquals("1, 2, 3",
-    Stream.of("1", "2", "3")
+    of("1", "2", "3")
         .collect(toJoinedString(", ")));
 ```
 
 ### Primitive array operations
 
-
 ##### Boxe primitive array items
 
-`box(primitive array)`
+`Primitives.box(primitive array)`
 
 ``` java
 assertIterableEquals(asList(1, 2, 3),
@@ -375,28 +373,28 @@ assertIterableEquals(asList(1., 2., 3.),
 
 ##### Unbox a primitive array
 
-`toInts()`, `toLongs()`, `toFloats()`, `toBytes()`, `toDoubles()`
+`ToArrays.toInts()`, `ToArrays.toLongs()`, `ToArrays.toFloats()`, `ToArrays.toBytes()`, `ToArrays.toDoubles()`
 
 ``` java
 assertArrayEquals(new int[]{1, 2, 3},
-    Stream.of(1, 2, 3)
+    of(1, 2, 3)
         .collect(toInts()));
 
 assertArrayEquals(new long[]{1L, 2L, 3L},
-    Stream.of(1L, 2L, 3L)
+    of(1L, 2L, 3L)
         .collect(toLongs()));
 
 assertArrayEquals(new float[]{1, 2, 3},
-    Stream.of(1f, 2f, 3f)
+    of(1f, 2f, 3f)
         .collect(toFloats()),
     0);
 
 assertArrayEquals(new byte[]{1, 2, 3},
-    Stream.of(new Byte[]{1, 2, 3})
+    of(new Byte[]{1, 2, 3})
         .collect(toBytes()));
 
 assertArrayEquals(new double[]{1, 2, 3},
-    Stream.of(1., 2., 3.)
+    of(1., 2., 3.)
         .collect(toDoubles()),
     0);
 ```
