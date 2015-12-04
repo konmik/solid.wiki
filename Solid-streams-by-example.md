@@ -277,7 +277,7 @@ of(1, 2, 3)
 assertIterableEquals(asList(1, 2, 3), out);
 ```
 
-##### Feed items to a consuming function during lazy evaluation
+##### Feed items into a consuming function during lazy evaluation
 
 `Stream.onNext(consumer)`
 
