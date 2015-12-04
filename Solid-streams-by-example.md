@@ -1,12 +1,19 @@
 ### Table of contents
 
 [Stream construction](#stream-construction)
+
 [Basic operations](#basic-operations)
+
 [Control operations](#control-operations)
+
 [Advanced operations](#advanced-operations)
+
 [Utility operations](#utility-operations)
+
 [Side effects](#side-effects)
+
 [Collectors](#collectors)
+
 [Primitive array operations](#primitive-array-operations)
 
 ### Stream construction
