@@ -354,28 +354,28 @@ assertEquals("1, 2, 3",
 
 ##### Boxe primitive array items
 
-`Primitives.box(primitive array)`
+`box(primitive array)`
 
 ``` java
 assertIterableEquals(asList(1, 2, 3),
-    Primitives.box(new int[]{1, 2, 3}));
+    box(new int[]{1, 2, 3}));
 
 assertIterableEquals(asList(1L, 2L, 3L),
-    Primitives.box(new long[]{1, 2, 3}));
+    box(new long[]{1, 2, 3}));
 
 assertIterableEquals(asList(1f, 2f, 3f),
-    Primitives.box(new float[]{1, 2, 3}));
+    box(new float[]{1, 2, 3}));
 
 assertIterableEquals(asList(new Byte[]{1, 2, 3}),
-    Primitives.box(new byte[]{1, 2, 3}));
+    box(new byte[]{1, 2, 3}));
 
 assertIterableEquals(asList(1., 2., 3.),
-    Primitives.box(new double[]{1, 2, 3}));
+    box(new double[]{1, 2, 3}));
 ```
 
 ##### Unbox a primitive array
 
-`ToArrays.toInts()`, `toLongs()`, `toFloats()`, `toBytes()`, `toDoubles()`
+`toInts()`, `toLongs()`, `toFloats()`, `toBytes()`, `toDoubles()`
 
 ``` java
 assertArrayEquals(new int[]{1, 2, 3},
