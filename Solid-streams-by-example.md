@@ -328,6 +328,16 @@ assertEquals(asList(1, 2, 3),
         .collect(toArrayList()));
 ```
 
+##### Collect into an array
+
+`ToArray.ToArray(Class)`
+
+``` java
+assertArrayEquals(new Integer[]{1, 2, 3},
+    of(1, 2, 3)
+        .collect(toArray(Integer.class)));
+```
+
 ##### Join strings
 
 `ToJoinedString.toJoinedString()`
